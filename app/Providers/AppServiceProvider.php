@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Providers;
+
+use App\Enums\UserRole;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        // Prevent N+1 queries in development
+        Model::preventLazyLoading(! $this->app->isProduction());
+
+        // Log lazy loading violations instead of throwing exceptions (optional)
+        // Model::handleLazyLoadingViolationUsing(function ($model, $relation) {
+        //     logger()->warning("Lazy loading [{$relation}] on model [" . get_class($model) . "]");
+        // });
+
+        Gate::define('admin', function (User $user) {
+            return $user->role === UserRole::Admin;
+        });
+    }
+}

@@ -1,0 +1,201 @@
+/* =====================================================
+   MODAL / DIALOG COMPONENTS
+   Usage: class="modal" with "modal-overlay", "modal-content"
+   ===================================================== */
+
+/* Body scroll lock when modal is open */
+body.modal-open {
+    overflow: hidden;
+    padding-right: var(--scrollbar-width, 0px);
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 50;
+    backdrop-filter: blur(2px);
+    animation: modal-fade-in 0.2s ease-out;
+}
+
+@keyframes modal-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modal-slide-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    max-width: 32rem;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modal-slide-in 0.2s ease-out;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--theme-200);
+}
+
+.modal-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--theme-900);
+}
+
+.modal-body {
+    padding: 1.25rem;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--theme-200);
+    background-color: var(--theme-50);
+}
+
+/* Modal sizes */
+.modal-sm .modal-content { max-width: 24rem; }
+.modal-lg .modal-content { max-width: 48rem; }
+.modal-xl .modal-content { max-width: 64rem; }
+.modal-full .modal-content { max-width: 100%; margin: 1rem; }
+
+/* =====================================================
+   DROPDOWN COMPONENT
+   ===================================================== */
+.dropdown-menu {
+    position: absolute;
+    z-index: 50;
+    min-width: 12rem;
+    background-color: white;
+    border: 1px solid var(--theme-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 0.25rem;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--theme-700);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.dropdown-item:hover {
+    background-color: var(--theme-100);
+    color: var(--theme-900);
+    transform: translateX(2px);
+}
+
+.dropdown-item-danger {
+    color: var(--color-danger);
+}
+.dropdown-item-danger:hover {
+    background-color: var(--color-danger-light);
+    color: var(--color-danger-dark);
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: var(--theme-200);
+    margin: 0.25rem 0;
+}
+
+/* =====================================================
+   TOOLTIP (use with JS/Alpine for positioning)
+   ===================================================== */
+.tooltip {
+    position: absolute;
+    z-index: 50;
+    padding: 0.375rem 0.625rem;
+    font-size: 0.75rem;
+    background-color: var(--theme-900);
+    color: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    white-space: nowrap;
+}
+
+/* =====================================================
+   NAVIGATION COMPONENTS
+   ===================================================== */
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    color: var(--theme-600);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    text-decoration: none;
+}
+
+.nav-link:hover {
+    background-color: var(--theme-100);
+    color: var(--theme-800);
+}
+
+.nav-link.active {
+    background-color: var(--theme-100);
+    color: var(--theme-900);
+    font-weight: 500;
+}
+
+/* =====================================================
+   AVATAR COMPONENT
+   ===================================================== */
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    background-color: var(--theme-200);
+    color: var(--theme-700);
+    font-weight: 500;
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-xs { width: 1.5rem; height: 1.5rem; font-size: 0.625rem; }
+.avatar-sm { width: 2rem; height: 2rem; font-size: 0.75rem; }
+.avatar-md { width: 2.5rem; height: 2.5rem; font-size: 0.875rem; }
+.avatar-lg { width: 3rem; height: 3rem; font-size: 1rem; }
+.avatar-xl { width: 4rem; height: 4rem; font-size: 1.25rem; }
+.avatar-2xl { width: 6rem; height: 6rem; font-size: 1.5rem; }
+.avatar-3xl { width: 8rem; height: 8rem; font-size: 2rem; }

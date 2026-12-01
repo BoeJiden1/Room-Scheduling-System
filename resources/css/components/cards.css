@@ -1,0 +1,178 @@
+/* =====================================================
+   CARD COMPONENTS
+   Usage: class="card" with optional "card-header", "card-body", "card-footer"
+   ===================================================== */
+.card {
+    background-color: white;
+    border: 1px solid var(--theme-200);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+}
+
+.card-interactive {
+    cursor: pointer;
+}
+
+.card-interactive:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--theme-300);
+    transform: translateY(-2px);
+}
+
+.card-interactive:active {
+    transform: translateY(0);
+}
+
+.card-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--theme-200);
+    background-color: var(--theme-50);
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+.card-footer {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--theme-200);
+    background-color: var(--theme-50);
+}
+
+.card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--theme-900);
+}
+
+.card-subtitle {
+    font-size: 0.875rem;
+    color: var(--theme-500);
+    margin-top: 0.25rem;
+}
+
+/* Card variants */
+.card-bordered {
+    border-width: 2px;
+}
+
+.card-elevated {
+    border: none;
+    box-shadow: var(--shadow-lg);
+}
+
+.card-flat {
+    border: none;
+    box-shadow: none;
+    background-color: var(--theme-50);
+}
+
+.card-outlined {
+    border: 2px solid var(--theme-300);
+    box-shadow: none;
+    background-color: transparent;
+}
+
+.card-outlined:hover {
+    border-color: var(--theme-400);
+}
+
+/* =====================================================
+   STATS CARD COMPONENTS
+   ===================================================== */
+.stats-card {
+    transition: all var(--transition-normal);
+}
+
+.stats-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    border-color: var(--theme-300);
+}
+
+.stats-card .stats-icon {
+    transition: all var(--transition-normal);
+}
+
+.stats-card:hover .stats-icon {
+    transform: scale(1.1);
+}
+
+/* Stats card icon variants - Modern Look */
+.stats-icon-primary {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    color: #2563eb;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.1);
+}
+
+.stats-icon-success {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    color: #16a34a;
+    box-shadow: 0 2px 4px rgba(22, 163, 74, 0.1);
+}
+
+.stats-icon-warning {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    color: #d97706;
+    box-shadow: 0 2px 4px rgba(217, 119, 6, 0.1);
+}
+
+.stats-icon-danger {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    color: #dc2626;
+    box-shadow: 0 2px 4px rgba(220, 38, 38, 0.1);
+}
+
+.stats-icon-info {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    color: #2563eb;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.1);
+}
+
+.stats-icon-purple {
+    background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+    color: #9333ea;
+    box-shadow: 0 2px 4px rgba(147, 51, 234, 0.1);
+}
+
+/* Accent styles removed as they are deprecated in the new modern design */
+
+/* Quick action card hover */
+.quick-action-card {
+    transition: all var(--transition-normal);
+}
+
+.quick-action-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+    border-color: var(--theme-300);
+}
+
+.quick-action-card .action-icon {
+    transition: all var(--transition-normal);
+}
+
+.quick-action-card:hover .action-icon {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+/* Room card hover */
+.room-card {
+    transition: all var(--transition-normal);
+}
+
+.room-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+    border-color: var(--theme-300);
+}
+
+.room-card .room-image {
+    transition: transform var(--transition-slow);
+}
+
+.room-card:hover .room-image {
+    transform: scale(1.05);
+}
